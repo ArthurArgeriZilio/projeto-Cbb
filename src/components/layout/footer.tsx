@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Instagram, Facebook, MapPin, Phone, Mail } from "lucide-react";
+import { Instagram, Facebook, MapPin, Phone } from "lucide-react";
 import { businessInfo, hoursSummary, staff } from "@/data/business";
 import { addressLines, mapsUrl, publicAsset, telHref } from "@/lib/site";
 
@@ -75,12 +75,6 @@ export function Footer() {
               <a href={telHref(barber.phone)} className="inline-flex items-center gap-3 hover:text-[#e8bc5c]">
                 <Phone className="size-5 shrink-0 text-[#c8c8c8]" aria-hidden />
                 Marcos: {barber.phone}
-              </a>
-            </li>
-            <li>
-              <a href={`mailto:${businessInfo.email}`} className="inline-flex items-center gap-3 break-all hover:text-[#e8bc5c]">
-                <Mail className="size-5 shrink-0 text-[#e8bc5c]" aria-hidden />
-                {businessInfo.email}
               </a>
             </li>
           </ul>

@@ -12,7 +12,6 @@ export function JsonLd() {
     url: siteUrl,
     image: `${siteUrl}/og.png`,
     telephone: `+${phoneDigits(businessInfo.phone)}`,
-    email: businessInfo.email,
     address: {
       "@type": "PostalAddress",
       streetAddress: businessInfo.address.street,

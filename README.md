@@ -69,19 +69,16 @@ O passo a passo está em `docs/CAL_SETUP.md`.
 
 ## Dados que o site mostra
 
-Preços, endereço, telefones, horários e redes saem de `src/data/business.ts`, com o que já existia no repositório. Não inventamos número, preço ou endereço novo.
+Preços, endereço, telefone, horários e redes saem de `src/data/business.ts`.
 
-Confirme com o dono, porque ainda apontam para o nome antigo:
+Telefone e WhatsApp, da barbearia e do Marcos: (16) 99367-0082 (`5516993670082`). A barbearia ainda não tem e-mail.
 
-- E-mail: `contato@domluisbarbearia.com`
+Instagram e Facebook continuam nos endereços anteriores:
+
 - Instagram: https://www.instagram.com/domluis_barbearia
 - Facebook: https://facebook.com/domluisbarbearia
-- Username do Cal.com: `arthur-argeri-gz0ern`
 
-Telefones usados:
-
-- Barbearia / WhatsApp: (16) 99396-3867
-- Marcos: (16) 99637-0028
+Username do Cal.com: `arthur-argeri-gz0ern`
 
 Endereço: R. Genoveva Onófre Barban, 892 — Planalto Verde, Ribeirão Preto/SP, CEP 14056-340.
 

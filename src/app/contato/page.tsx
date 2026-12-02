@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 import { businessInfo, hoursSummary, staff } from "@/data/business";
 import {
   addressLines,
@@ -45,7 +45,7 @@ export default function ContatoPage() {
           Ligue, chame no WhatsApp ou venha até a barbearia. A mensagem do formulário abre no WhatsApp — o site não guarda o que você escreve.
         </p>
 
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <a href={telHref(businessInfo.phone)} className="rounded-2xl border border-white/10 p-4 hover:border-[#e8bc5c]/50">
             <Phone className="size-5 text-[#e8bc5c]" aria-hidden />
             <p className="mt-3 text-xs tracking-[0.14em] text-[#9c9c9c] uppercase">Barbearia</p>
@@ -65,11 +65,6 @@ export default function ContatoPage() {
             <MessageCircle className="size-5 text-[#e8bc5c]" aria-hidden />
             <p className="mt-3 text-xs tracking-[0.14em] text-[#9c9c9c] uppercase">WhatsApp</p>
             <p className="mt-1 text-lg text-[#f6f1e7]">Chamar agora</p>
-          </a>
-          <a href={`mailto:${businessInfo.email}`} className="rounded-2xl border border-white/10 p-4 hover:border-[#e8bc5c]/50">
-            <Mail className="size-5 text-[#e8bc5c]" aria-hidden />
-            <p className="mt-3 text-xs tracking-[0.14em] text-[#9c9c9c] uppercase">E-mail</p>
-            <p className="mt-1 text-sm break-all text-[#f6f1e7]">{businessInfo.email}</p>
           </a>
         </div>
 

@@ -73,12 +73,12 @@ export const services: Service[] = [
   },
 ];
 
-/** Único barbeiro da casa. Telefone já constava na página de agendamento. */
+/** Único barbeiro da casa. Usa o mesmo telefone da barbearia. */
 export const staff: Staff[] = [
   {
     id: "marcos",
     name: "Marcos",
-    phone: "(16) 99637-0028",
+    phone: "(16) 99367-0082",
   },
 ];
 
@@ -113,8 +113,8 @@ export const weekdayLabels: Record<(typeof weekdayOrder)[number], string> = {
 };
 
 /**
- * Dados de contato que já existiam no repositório.
- * E-mail e redes ainda usam os endereços anteriores — o dono confirma no README.
+ * Contato da MK Barbearia. Ainda não há e-mail.
+ * Instagram e Facebook continuam nos endereços que já estavam no repositório.
  */
 export const businessInfo = {
   name: "MK Barbearia",
@@ -128,13 +128,12 @@ export const businessInfo = {
     state: "SP",
     zipCode: "14056-340",
   },
-  phone: "(16) 99396-3867",
-  email: "contato@domluisbarbearia.com",
+  phone: "(16) 99367-0082",
   social: {
     instagramUrl: "https://www.instagram.com/domluis_barbearia",
     instagramHandle: "@domluis_barbearia",
     facebookUrl: "https://facebook.com/domluisbarbearia",
-    whatsapp: "5516993963867",
+    whatsapp: "5516993670082",
   },
 };
 

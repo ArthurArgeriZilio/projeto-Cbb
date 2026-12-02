@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Contato",
   description:
-    "Telefone, WhatsApp, e-mail e endereço da MK Barbearia no Planalto Verde, Ribeirão Preto.",
+    "Telefone, WhatsApp e endereço da MK Barbearia no Planalto Verde, Ribeirão Preto.",
   alternates: { canonical: "/contato" },
 };
 
