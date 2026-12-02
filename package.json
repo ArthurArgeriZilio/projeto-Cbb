@@ -1,7 +1,7 @@
 {
-  "name": "dom-luis-barbearia",
-  "version": "1.2.0",
-  "description": "Website profissional da Dom Luis Barbearia - Ribeirão Preto/SP",
+  "name": "mk-barbearia",
+  "version": "2.0.0",
+  "description": "Site da MK Barbearia em Ribeirão Preto, com agendamento do Marcos via Cal.com",
   "private": true,
   "author": {
     "name": "Arthur Argeri Zilio",

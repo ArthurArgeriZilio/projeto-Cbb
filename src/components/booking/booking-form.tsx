@@ -57,6 +57,11 @@ export function BookingForm() {
 
   const selectedService = watch("service");
   const selectedTime = watch("time");
+  const onlyBarber = barbers[0];
+
+  useEffect(() => {
+    if (onlyBarber) setValue("barber", onlyBarber.id);
+  }, [onlyBarber, setValue]);
 
   // Buscar horários disponíveis quando a data for selecionada
   useEffect(() => {
@@ -65,61 +70,18 @@ export function BookingForm() {
     }
   }, [selectedDate]);
 
-  const fetchAvailableSlots = async (date: string) => {
+  const fetchAvailableSlots = async (_date: string) => {
     setIsLoading(true);
-    try {
-      const response = await fetch(`/api/availability?date=${date}`);
-      const data = await response.json();
-      
-      if (data.success) {
-        setAvailableSlots(data.availableSlots);
-      } else {
-        console.error("Erro ao buscar horários:", data.error);
-        setAvailableSlots([]);
-      }
-    } catch (error) {
-      console.error("Erro ao buscar horários:", error);
-      setAvailableSlots([]);
-    } finally {
-      setIsLoading(false);
-    }
+    setAvailableSlots([]);
+    setIsLoading(false);
   };
 
   const onSubmit = async (data: BookingFormData) => {
     setIsSubmitting(true);
-    try {
-      const selectedServiceData = services.find(s => s.id === data.service);
-      
-      const bookingData = {
-        ...data,
-        duration: selectedServiceData?.duration || 60,
-        price: selectedServiceData?.price || 0,
-      };
-
-      const response = await fetch("/api/booking", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(bookingData),
-      });
-
-      const result = await response.json();
-
-      if (result.success) {
-        setBookingSuccess(true);
-        reset();
-        setSelectedDate(undefined);
-        setAvailableSlots([]);
-      } else {
-        alert(`Erro ao criar agendamento: ${result.error}`);
-      }
-    } catch (error) {
-      console.error("Erro ao enviar agendamento:", error);
-      alert("Erro ao enviar agendamento. Tente novamente.");
-    } finally {
-      setIsSubmitting(false);
-    }
+    const params = new URLSearchParams();
+    if (data.service) params.set("service", data.service);
+    const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
+    window.location.assign(`${base}/agendamento?${params.toString()}`);
   };
 
   if (bookingSuccess) {
@@ -227,21 +189,8 @@ export function BookingForm() {
 
               <div>
                 <Label htmlFor="barber">Barbeiro</Label>
-                <Select onValueChange={(value) => setValue("barber", value)}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Selecione o barbeiro" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {barbers.map((barber) => (
-                      <SelectItem key={barber.id} value={barber.id}>
-                        {barber.name}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                {errors.barber && (
-                  <p className="text-sm text-red-500 mt-1">{errors.barber.message}</p>
-                )}
+                <Input id="barber" value={onlyBarber?.name ?? "Marcos"} readOnly />
+                <input type="hidden" {...register("barber")} />
               </div>
             </div>
           </div>

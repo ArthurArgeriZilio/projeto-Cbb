@@ -1,102 +1,87 @@
 "use client";
 
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Scissors, MapPin, Phone, Mail, Instagram, Facebook, Youtube, Heart } from "lucide-react";
-import { motion } from "framer-motion";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { MapPin, Phone } from "lucide-react";
+import { businessInfo, hoursSummary, staff } from "@/data/business";
+import { addressLines, mapsUrl, publicAsset, telHref } from "@/lib/site";
 
 export function Footer() {
+  const path = usePathname() || "/";
+  if (path.startsWith("/agendamento")) return null;
+
+  const address = addressLines();
+  const hours = hoursSummary();
+  const barber = staff[0];
+
   return (
-    <footer className="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {/* Logo e Descrição */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="space-y-4"
-          >
-            <div className="flex items-center space-x-2">
-              <Scissors className="h-8 w-8 text-orange-500" />
-              <span className="text-2xl font-playfair font-bold text-white">
-                Dom Luis Barbearia
-              </span>
-            </div>
-            <p className="text-gray-300 leading-relaxed">
-              Tradição e modernidade em cortes masculinos. 
-              Mais de 10 anos oferecendo o melhor em estilo e cuidado masculino.
-            </p>
-            <div className="flex space-x-4">
-              <Button variant="ghost" size="sm" className="text-gray-300 hover:text-orange-500 hover:bg-orange-500/10">
-                <Instagram className="h-5 w-5" />
-              </Button>
-              <Button variant="ghost" size="sm" className="text-gray-300 hover:text-orange-500 hover:bg-orange-500/10">
-                <Facebook className="h-5 w-5" />
-              </Button>
-              <Button variant="ghost" size="sm" className="text-gray-300 hover:text-orange-500 hover:bg-orange-500/10">
-                <Youtube className="h-5 w-5" />
-              </Button>
-            </div>
-          </motion.div>
+    <footer className="border-t border-white/10 bg-black text-[#f6f1e7]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-3">
+        <div>
+          <Link href="/" className="inline-flex items-center gap-3">
+            <Image src={publicAsset("/logo.png")} alt="" width={56} height={56} className="h-14 w-14" />
+            <span className="font-serif text-2xl">
+              <span className="text-[#e8bc5c]">MK</span> Barbearia
+            </span>
+          </Link>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#c8c8c8]">
+            {businessInfo.description}
+          </p>
+        </div>
 
-          {/* Contato */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="space-y-4"
-          >
-            <h3 className="text-lg font-semibold text-orange-500">Contato</h3>
-            <div className="space-y-3">
-              <div className="flex items-center space-x-3">
-                <MapPin className="h-5 w-5 text-orange-500 flex-shrink-0" />
-                <span className="text-gray-300 text-sm">
-                  R. Genoveva Onófre Barban, 892<br />
-                  Planalto Verde - Ribeirão Preto, SP
+        <div>
+          <h2 className="text-sm font-semibold tracking-[0.16em] text-[#e8bc5c] uppercase">
+            Contato
+          </h2>
+          <ul className="mt-4 space-y-3 text-sm text-[#d7d7d7]">
+            <li>
+              <a href={mapsUrl()} className="inline-flex gap-3 hover:text-[#e8bc5c]">
+                <MapPin className="mt-0.5 size-5 shrink-0 text-[#e8bc5c]" aria-hidden />
+                <span>
+                  {address.line1}
+                  <br />
+                  {address.line2}
                 </span>
-              </div>
-              <div className="flex items-center space-x-3">
-                <Phone className="h-5 w-5 text-orange-500" />
-                <span className="text-gray-300 text-sm">(16) 99396-3867</span>
-              </div>
-              <div className="flex items-center space-x-3">
-                <Mail className="h-5 w-5 text-orange-500" />
-                <span className="text-gray-300 text-sm">contato@domluisbarbearia.com</span>
-              </div>
-            </div>
-            <div className="pt-4">
-              <p className="text-sm text-orange-500 mb-2 font-semibold">Horário de Funcionamento:</p>
-              <p className="text-sm text-gray-300">
-                Seg - Sex: 9h às 19h<br />
-                Sáb: 8h às 17h<br />
-                Dom: Fechado
-              </p>
-            </div>
-          </motion.div>
+              </a>
+            </li>
+            <li>
+              <a href={telHref(businessInfo.phone)} className="inline-flex items-center gap-3 hover:text-[#e8bc5c]">
+                <Phone className="size-5 shrink-0 text-[#e8bc5c]" aria-hidden />
+                {businessInfo.phone}
+              </a>
+            </li>
+            <li>
+              <a href={telHref(barber.phone)} className="inline-flex items-center gap-3 hover:text-[#e8bc5c]">
+                <Phone className="size-5 shrink-0 text-[#c8c8c8]" aria-hidden />
+                Marcos: {barber.phone}
+              </a>
+            </li>
+          </ul>
         </div>
 
-        {/* Copyright */}
-        <div className="border-t border-gray-700 mt-12 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <p className="text-gray-400 text-sm">
-              © 2024 Dom Luis Barbearia. Todos os direitos reservados.
-            </p>
-            <div className="flex items-center space-x-1 text-gray-400 text-sm">
-              <span>Feito com</span>
-              <Heart className="h-4 w-4 text-rose-400 fill-current" />
-              <span>para você</span>
-            </div>
-            <div className="flex space-x-6 text-sm">
-              <Link href="/politica-privacidade" className="text-gray-400 hover:text-slate-400 transition-colors duration-300">
-                Política de Privacidade
-              </Link>
-              <Link href="/termos" className="text-gray-400 hover:text-slate-400 transition-colors duration-300">
-                Termos de Uso
-              </Link>
-            </div>
-          </div>
+        <div>
+          <h2 className="text-sm font-semibold tracking-[0.16em] text-[#e8bc5c] uppercase">
+            Horários
+          </h2>
+          <ul className="mt-4 space-y-2 text-sm text-[#d7d7d7]">
+            {hours.map((item) => (
+              <li key={item.label} className="flex justify-between gap-4">
+                <span>{item.label}</span>
+                <span className="text-[#f6f1e7]">{item.value}</span>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/agendamento"
+            className="mt-6 inline-flex min-h-12 items-center text-sm font-semibold text-[#e8bc5c] underline-offset-4 hover:underline"
+          >
+            Agendar com o Marcos
+          </Link>
         </div>
+      </div>
+      <div className="border-t border-white/10 px-4 py-5 text-center text-xs text-[#9c9c9c]">
+        © {new Date().getFullYear()} MK Barbearia. Todos os direitos reservados.
       </div>
     </footer>
   );

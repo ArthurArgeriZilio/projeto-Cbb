@@ -46,7 +46,7 @@ export async function createCalendarEvent(bookingData: BookingData) {
     const endDateTime = new Date(startDateTime.getTime() + bookingData.duration * 60000);
 
     const event = {
-      summary: `${bookingData.service} - ${bookingData.customerName}`,
+      summary: `MK Barbearia — ${bookingData.service} - ${bookingData.customerName}`,
       description: `
         Cliente: ${bookingData.customerName}
         Email: ${bookingData.customerEmail}

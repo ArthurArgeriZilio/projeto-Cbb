@@ -5,6 +5,23 @@ Todas as mudanças importantes do projeto são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/),
 e este projeto segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [2.0.0] - 2026-12-02
+
+### Alterado
+- A barbearia passa a se chamar **MK Barbearia** no site, nos metadados, no manifesto e na documentação
+- Logo, favicon, ícones e imagem de compartilhamento no preto, dourado e prata do brasão
+- Agendamento só com o Marcos, em um iframe do Cal.com, com link para abrir em nova aba
+- Visual pensado primeiro para celular: barra fixa de Agendar, WhatsApp e ligação, áreas seguras do iPhone
+- Contato e loja usam WhatsApp de verdade, em vez de formulário ou carrinho que não enviavam nada
+
+### Removido
+- Escolha entre dois barbeiros
+- Chave de API do Cal.com que estava no código
+- Rotas de API que não funcionam no export estático do GitHub Pages
+
+### Notas
+- O site não usa banco de dados. Neon fica documentado só como opção futura (`DATABASE_URL`)
+
 ## [1.2.0] - 2024-12-20
 
 ### ✨ Adicionado

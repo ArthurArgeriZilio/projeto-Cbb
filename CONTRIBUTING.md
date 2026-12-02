@@ -1,6 +1,6 @@
 # 🤝 Guia de Contribuição
 
-Obrigado por considerar contribuir para o projeto Dom Luis Barbearia! Este guia vai te ajudar a entender como participar do desenvolvimento.
+Obrigado por considerar contribuir para o site da MK Barbearia! Este guia vai te ajudar a entender como participar do desenvolvimento.
 
 ## 📋 Índice
 
@@ -254,5 +254,5 @@ Precisa de ajuda? Entre em contato:
 ---
 
 <div align="center">
-  <strong>Obrigado por contribuir com a Dom Luis Barbearia! 💈</strong>
+  <strong>Obrigado por contribuir com a MK Barbearia! 💈</strong>
 </div>

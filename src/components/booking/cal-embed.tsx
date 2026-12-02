@@ -1,120 +1,75 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { calConfig } from "@/lib/cal-config";
-import { Calendar, Clock, Loader2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Calendar, ExternalLink, Loader2 } from "lucide-react";
+import { schedulingUrl } from "@/lib/cal-config";
 
 interface CalEmbedProps {
-  calLink?: string;
-  service?: "corte" | "barba" | "corteBarba" | "sobrancelha";
-  className?: string;
+  serviceId?: string | null;
+  title?: string;
 }
 
-export function CalEmbed({ calLink, service, className = "" }: CalEmbedProps) {
-  const calRef = useRef<HTMLDivElement>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+export function CalEmbed({ serviceId, title = "Agenda da MK Barbearia" }: CalEmbedProps) {
+  const { embed, external } = schedulingUrl(serviceId);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    // Define o link do Cal.com
-    const finalCalLink = calLink || (service ? calConfig.services[service] : calConfig.username);
-
-    // Função para carregar o Cal.com
-    const loadCal = () => {
-      try {
-        if (calRef.current && (window as unknown as { Cal: unknown }).Cal) {
-          const Cal = (window as unknown as { Cal: (action: string, options: Record<string, unknown>) => void }).Cal;
-          Cal("init", {
-            origin: "https://app.cal.com",
-          });
-
-          Cal("inline", {
-            elementOrSelector: calRef.current,
-            calLink: finalCalLink,
-            layout: "month_view",
-            theme: "dark",
-            config: {
-              layout: "month_view", 
-              theme: "dark",
-            }
-          });
-
-          setIsLoading(false);
-        }
-      } catch (err) {
-        console.error("Erro ao carregar Cal.com:", err);
-        setError("Erro ao carregar o calendário. Tente recarregar a página.");
-        setIsLoading(false);
-      }
-    };
-
-    // Carrega o script do Cal.com se não estiver carregado
-    if (!(window as unknown as { Cal: unknown }).Cal) {
-      const script = document.createElement("script");
-      script.src = "https://app.cal.com/embed/embed.js";
-      script.async = true;
-      script.onload = loadCal;
-      script.onerror = () => {
-        setError("Erro ao carregar o calendário. Verifique sua conexão.");
-        setIsLoading(false);
-      };
-      document.head.appendChild(script);
-    } else {
-      loadCal();
-    }
-
-    return () => {
-      // Limpa quando o componente é desmontado
-      if (calRef.current) {
-        calRef.current.innerHTML = '';
-      }
-    };
-  }, [calLink, service]);
-
-  if (error) {
-    return (
-      <div className={`cal-embed-container ${className} flex items-center justify-center min-h-[600px] bg-slate-800/30 rounded-lg border-2 border-dashed border-slate-600`}>
-        <div className="text-center text-slate-300">
-          <Calendar className="h-12 w-12 mx-auto mb-4 opacity-50" />
-          <p className="text-lg mb-2">Ops! Algo deu errado</p>
-          <p className="text-sm opacity-70">{error}</p>
-          <button 
-            onClick={() => window.location.reload()} 
-            className="mt-4 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
-          >
-            Tentar novamente
-          </button>
-        </div>
-      </div>
-    );
-  }
+    setLoaded(false);
+  }, [embed]);
 
   return (
-    <div className={`cal-embed-container ${className}`}>
-      {isLoading && (
-        <div className="flex items-center justify-center min-h-[600px] bg-slate-800/30 rounded-lg">
-          <div className="text-center text-slate-300">
-            <Loader2 className="h-8 w-8 mx-auto mb-4 animate-spin" />
-            <p className="text-lg mb-2">Carregando calendário...</p>
-            <div className="flex items-center justify-center gap-2 text-sm opacity-70">
-              <Clock className="h-4 w-4" />
-              <span>Conectando com Cal.com</span>
-            </div>
+    <div className="flex min-h-0 flex-1 flex-col gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-sm text-[#c8c8c8]">Agenda online</p>
+        <a
+          href={external}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#e8bc5c] underline-offset-4 hover:underline"
+        >
+          Abrir agenda em nova aba
+          <ExternalLink className="size-4" aria-hidden />
+        </a>
+      </div>
+
+      <div className="relative min-h-0 w-full flex-1 overflow-hidden rounded-2xl border border-white/10 bg-black">
+        {!loaded && (
+          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-black text-[#c8c8c8]">
+            <Loader2 className="size-8 animate-spin text-[#e8bc5c]" aria-hidden />
+            <p>Carregando agenda…</p>
           </div>
-        </div>
-      )}
-      
-      <div
-        ref={calRef}
-        style={{
-          width: "100%",
-          height: "100%",
-          minHeight: "600px",
-          borderRadius: "8px",
-          overflow: "hidden",
-          display: isLoading ? "none" : "block",
-        }}
-      />
+        )}
+        <iframe
+          key={embed}
+          src={embed}
+          title={title}
+          className="absolute inset-0 h-full w-full border-0"
+          onLoad={() => setLoaded(true)}
+        />
+      </div>
+
+      <noscript>
+        <a href={external}>Abrir a agenda da MK Barbearia</a>
+      </noscript>
+    </div>
+  );
+}
+
+export function CalEmbedFallback({ serviceId }: { serviceId?: string | null }) {
+  const { external } = schedulingUrl(serviceId);
+  return (
+    <div className="flex min-h-[50dvh] flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-white/20 p-6 text-center">
+      <Calendar className="size-10 text-[#e8bc5c]" aria-hidden />
+      <p className="text-[#f6f1e7]">A agenda abre em outra aba neste navegador.</p>
+      <a
+        href={external}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#e8bc5c] px-5 font-semibold text-[#14120c]"
+      >
+        Abrir agenda
+        <ExternalLink className="size-4" aria-hidden />
+      </a>
     </div>
   );
 }

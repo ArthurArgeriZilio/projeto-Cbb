@@ -2,117 +2,126 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { Menu, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, Scissors, ShoppingCart, Calendar, User } from "lucide-react";
-import { motion } from "framer-motion";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { publicAsset } from "@/lib/site";
+import { goldButton } from "@/lib/styles";
+import { cn } from "@/lib/utils";
+
+const navItems = [
+  { href: "/", label: "Início" },
+  { href: "/#servicos", label: "Serviços" },
+  { href: "/sobre", label: "Sobre" },
+  { href: "/loja", label: "Loja" },
+  { href: "/contato", label: "Contato" },
+];
+
+function normalize(path: string) {
+  if (path.length > 1 && path.endsWith("/")) return path.slice(0, -1);
+  return path;
+}
 
 export function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-
-  const navItems = [
-    { href: "/", label: "Início" },
-    { href: "/sobre", label: "Sobre Nós" },
-    { href: "/loja", label: "Loja" },
-    { href: "/contato", label: "Contato" },
-  ];
+  const [open, setOpen] = useState(false);
+  const pathname = normalize(usePathname() || "/");
 
   return (
-    <motion.nav 
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6 }}
-      className="sticky top-0 z-50 bg-black/90 backdrop-blur-md border-b border-blue-900/50 shadow-sm"
-    >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
-          {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2 group">
-            <div className="relative">
-              <Scissors className="h-8 w-8 text-blue-500 group-hover:text-blue-400 transition-colors duration-300" />
-              <div className="absolute -top-1 -right-1 w-3 h-3 bg-blue-500 rounded-full opacity-60 group-hover:opacity-80 transition-opacity duration-300"></div>
-            </div>
-            <span className="text-2xl font-playfair font-bold text-amber-50">
-              Dom Luis Barbearia
-            </span>
-          </Link>
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-black/85 pt-[env(safe-area-inset-top)] backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
+        <Link
+          href="/"
+          className="flex min-w-0 items-center gap-2 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8bc5c]"
+          aria-label="MK Barbearia, página inicial"
+        >
+          <Image
+            src={publicAsset("/logo.png")}
+            alt=""
+            width={44}
+            height={44}
+            className="h-11 w-11 shrink-0"
+          />
+          <span className="truncate font-serif text-lg leading-none text-[#f6f1e7]">
+            <span className="text-[#e8bc5c]">MK</span> Barbearia
+          </span>
+        </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navItems.map((item) => (
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Principal">
+          {navItems.map((item) => {
+            const target = item.href.split("#")[0] || "/";
+            const active = normalize(target) === pathname && !item.href.includes("#");
+            return (
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-amber-100/80 hover:text-blue-400 font-medium transition-colors duration-300 relative group"
+                aria-current={active ? "page" : undefined}
+                className={`text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e8bc5c] ${
+                  active ? "text-[#e8bc5c]" : "text-[#d7d7d7] hover:text-[#e8bc5c]"
+                }`}
               >
                 {item.label}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-500 transition-all duration-300 group-hover:w-full"></span>
               </Link>
-            ))}
-          </div>
+            );
+          })}
+        </nav>
 
-          {/* Action Buttons */}
-          <div className="hidden md:flex items-center space-x-4">
-            <Link href="/agendamento">
-              <Button className="bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-amber-50 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
-                <Calendar className="h-4 w-4 mr-2" />
-                Agendar
-              </Button>
-            </Link>
-          </div>
+        <div className="flex items-center gap-2">
+          <Link href="/agendamento" className={cn(goldButton, "hidden h-11 px-4 lg:inline-flex")}>
+            <Calendar className="h-4 w-4" aria-hidden />
+            Agendar
+          </Link>
 
-          {/* Mobile Menu */}
-          <Sheet open={isOpen} onOpenChange={setIsOpen}>
-            <SheetTrigger asChild className="md:hidden">
-              <Button variant="ghost" size="sm">
-                <Menu className="h-6 w-6" />
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger asChild>
+              <Button
+                variant="ghost"
+                className="size-11 text-[#f6f1e7] hover:bg-white/10 lg:hidden"
+                aria-label="Abrir menu"
+              >
+                <Menu className="size-6" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] sm:w-[400px]">
-              <div className="flex flex-col space-y-4 mt-8">
+            <SheetContent
+              side="right"
+              className="w-full border-white/10 bg-[#0b0b0b] text-[#f6f1e7] sm:max-w-sm"
+            >
+              <SheetHeader className="pr-12 text-left">
+                <SheetTitle className="font-serif text-xl text-[#f6f1e7]">
+                  <span className="text-[#e8bc5c]">MK</span> Barbearia
+                </SheetTitle>
+              </SheetHeader>
+              <nav className="flex flex-col gap-1 px-4" aria-label="Menu">
                 {navItems.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
-                    onClick={() => setIsOpen(false)}
-                    className="text-lg font-medium text-gray-700 hover:text-slate-700 transition-colors duration-300 py-2 px-4 rounded-lg hover:bg-slate-50"
+                    onClick={() => setOpen(false)}
+                    className="flex min-h-12 items-center rounded-xl px-3 text-lg text-[#f6f1e7] hover:bg-white/5"
                   >
                     {item.label}
                   </Link>
                 ))}
-                <div className="pt-4 border-t border-gray-200">
-                  <Link href="/agendamento" onClick={() => setIsOpen(false)}>
-                    <Button className="w-full bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-amber-50 mb-3">
-                      <Calendar className="h-4 w-4 mr-2" />
-                      Agendar Horário
-                    </Button>
-                  </Link>
-                  <div className="flex space-x-2">
-                    <Link href="/loja" onClick={() => setIsOpen(false)} className="flex-1">
-                      <Button variant="outline" size="sm" className="w-full">
-                        <ShoppingCart className="h-4 w-4 mr-2" />
-                        Carrinho
-                      </Button>
-                    </Link>
-                    <Button 
-                      variant="outline" 
-                      size="sm" 
-                      className="flex-1"
-                      onClick={() => {
-                        setIsOpen(false);
-                        alert('Funcionalidade de login em desenvolvimento! 👨‍💼');
-                      }}
-                    >
-                      <User className="h-4 w-4 mr-2" />
-                      Entrar
-                    </Button>
-                  </div>
-                </div>
-              </div>
+                <Link
+                  href="/agendamento"
+                  onClick={() => setOpen(false)}
+                  className={`${goldButton} mt-4`}
+                >
+                  <Calendar className="h-5 w-5" aria-hidden />
+                  Agendar horário
+                </Link>
+              </nav>
             </SheetContent>
           </Sheet>
         </div>
       </div>
-    </motion.nav>
+    </header>
   );
 }

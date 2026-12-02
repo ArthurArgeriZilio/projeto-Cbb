@@ -1,6 +1,6 @@
 # 🚀 Como Configurar GitHub Pages
 
-Este guia te ensina como hospedar o site da **Dom Luis Barbearia** gratuitamente usando GitHub Pages.
+Este guia te ensina como hospedar o site da **MK Barbearia** gratuitamente usando GitHub Pages.
 
 ## 📋 Pré-requisitos
 
@@ -41,16 +41,15 @@ https://arthurargerzilio.github.io/projeto-Cbb/
 
 ## 📱 Funcionalidades Disponíveis
 
-✅ **Site responsivo** - Funciona em celular, tablet e desktop
-✅ **Páginas estáticas** - Home, Agendamento, Configuração
-✅ **Design moderno** - Visual masculino com Tailwind CSS
-✅ **Formulários** - Sistema de agendamento (precisa configurar Google Calendar)
+✅ **Site responsivo** — celular, tablet e desktop
+✅ **Páginas estáticas** — início, agendamento, sobre, contato e loja
+✅ **Agenda incorporada** — Cal.com dentro da página, sem banco de dados
 
 ## ⚠️ Limitações do GitHub Pages
 
-❌ **Sem backend** - APIs do Google Calendar não funcionarão
-❌ **Apenas páginas estáticas** - Formulários precisam de serviços externos
-❌ **Sem banco de dados** - Agendamentos não são salvos
+❌ **Sem backend** — rotas de API e o Google Calendar não rodam aqui
+❌ **A agenda é externa** — os horários ficam no Cal.com, não neste repositório
+❌ **Sem banco de dados** — e este site não precisa de um
 
 ## 🔧 Para Funcionalidade Completa
 
