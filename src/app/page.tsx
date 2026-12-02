@@ -1,206 +1,189 @@
-"use client";
-
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { 
-  Calendar, 
-  Star, 
-  Clock,
-  MapPin,
-  Phone,
-  Instagram,
-  Facebook,
-  MessageCircle,
-  Scissors,
-  Zap,
-  Sparkles,
-  Layers,
-  Mail
-} from "lucide-react";
-import { motion } from "framer-motion";
+import Image from "next/image";
+import { Calendar, Clock, MapPin, MessageCircle, Phone, Scissors } from "lucide-react";
+import {
+  businessInfo,
+  formatPrice,
+  hoursSummary,
+  services,
+  staff,
+} from "@/data/business";
+import {
+  addressLines,
+  defaultWhatsappMessage,
+  mapsEmbedUrl,
+  mapsUrl,
+  publicAsset,
+  telHref,
+  whatsappHref,
+} from "@/lib/site";
+import { goldButton, silverButton } from "@/lib/styles";
 
 export default function HomePage() {
-  // Dados dos barbeiros
-  const barbers = [
-    {
-      name: "Luis",
-      avatar: "L",
-      specialty: "Cortes Modernos",
-      rating: 5.0,
-      experience: "8 anos",
-      price: "R$ 35",
-      instagram: "@luiz.barbeirooficial",
-      calLink: "/agendamento?barbeiro=luiz"
-    }
-  ];
+  const address = addressLines();
+  const hours = hoursSummary();
+  const barber = staff[0];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-black via-slate-950 to-black pt-20 pb-8">
-      {/* Main Content */}
-      <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-        {/* Hero Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-12 sm:mb-16"
-        >
-          <h1 className="text-4xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-amber-50 mb-4 sm:mb-6 px-2">
-            Dom Luis Barbearia
-          </h1>
-          <p className="text-base sm:text-lg md:text-xl text-amber-100/80 max-w-2xl mx-auto px-4">
-            Profissionais experientes prontos para cuidar do seu visual
+    <div className="bg-[#050505]">
+      <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 sm:py-16 lg:grid-cols-[auto_1fr] lg:gap-14">
+        <Image
+          src={publicAsset("/logo.png")}
+          alt=""
+          width={280}
+          height={280}
+          priority
+          className="mx-auto h-44 w-44 sm:h-56 sm:w-56 lg:h-64 lg:w-64"
+        />
+        <div className="text-center lg:text-left">
+          <p className="text-xs font-semibold tracking-[0.22em] text-[#c8c8c8] uppercase">
+            {businessInfo.address.city}/{businessInfo.address.state}
           </p>
-        </motion.div>
-
-        {/* Services Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="mb-12 sm:mb-16"
-        >
-          <h2 className="text-2xl sm:text-2xl md:text-3xl font-bold text-amber-50 text-center mb-6 sm:mb-8">Nossos Serviços</h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
-            <div className="bg-slate-900/50 border border-blue-900/30 p-5 sm:p-4 rounded-lg text-center">
-              <Scissors className="h-10 w-10 sm:h-8 sm:w-8 text-blue-500 mx-auto mb-3 sm:mb-2" />
-              <h3 className="text-amber-50 font-semibold text-sm sm:text-sm">Corte Masculino</h3>
-              <p className="text-blue-400 font-bold text-lg sm:text-base mt-1">R$ 35</p>
-            </div>
-            <div className="bg-slate-900/50 border border-blue-900/30 p-5 sm:p-4 rounded-lg text-center">
-              <Layers className="h-10 w-10 sm:h-8 sm:w-8 text-blue-500 mx-auto mb-3 sm:mb-2" />
-              <h3 className="text-amber-50 font-semibold text-sm sm:text-sm">Barba</h3>
-              <p className="text-blue-400 font-bold text-lg sm:text-base mt-1">R$ 30</p>
-            </div>
-            <div className="bg-slate-900/50 border border-blue-900/30 p-5 sm:p-4 rounded-lg text-center">
-              <Zap className="h-10 w-10 sm:h-8 sm:w-8 text-blue-500 mx-auto mb-3 sm:mb-2" />
-              <h3 className="text-amber-50 font-semibold text-sm sm:text-sm">Corte + Barba</h3>
-              <p className="text-blue-400 font-bold text-lg sm:text-base mt-1">R$ 60</p>
-            </div>
-            <div className="bg-slate-900/50 border border-blue-900/30 p-5 sm:p-4 rounded-lg text-center">
-              <Sparkles className="h-10 w-10 sm:h-8 sm:w-8 text-blue-500 mx-auto mb-3 sm:mb-2" />
-              <h3 className="text-amber-50 font-semibold text-sm sm:text-sm">Sobrancelha</h3>
-              <p className="text-blue-400 font-bold text-lg sm:text-base mt-1">R$ 15</p>
-            </div>
-            <div className="bg-slate-900/50 border border-blue-900/30 p-5 sm:p-4 rounded-lg text-center col-span-2 md:col-span-1">
-              <Star className="h-10 w-10 sm:h-8 sm:w-8 text-blue-500 mx-auto mb-3 sm:mb-2" />
-              <h3 className="text-amber-50 font-semibold text-sm sm:text-sm">Luzes</h3>
-              <p className="text-blue-400 font-bold text-lg sm:text-base mt-1">R$ 80</p>
-            </div>
+          <h1 className="mt-3 font-serif text-5xl leading-none text-[#f6f1e7] sm:text-6xl">
+            <span className="text-[#e8bc5c]">MK</span> Barbearia
+          </h1>
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#d7d7d7] sm:text-lg lg:mx-0">
+            Corte, barba e cuidados com o Marcos. Escolha o serviço e marque o horário aqui mesmo.
+          </p>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
+            <Link href="/agendamento" className={goldButton}>
+              <Calendar className="size-5" aria-hidden />
+              Agendar horário
+            </Link>
+            <a
+              href={whatsappHref(defaultWhatsappMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={silverButton}
+            >
+              <MessageCircle className="size-5" aria-hidden />
+              WhatsApp
+            </a>
           </div>
-        </motion.div>
+        </div>
+      </section>
 
-        {/* Barbers Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="mb-16"
-        >
-          <h2 className="text-2xl font-bold text-amber-50 text-center mb-8">
-            Agende direto com o profissional de sua preferência
+      <section id="servicos" className="scroll-mt-24 border-t border-white/10">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <div>
+              <h2 className="font-serif text-3xl text-[#f6f1e7] sm:text-4xl">Serviços</h2>
+              <p className="mt-2 text-sm text-[#c8c8c8]">Preços e duração de cada atendimento.</p>
+            </div>
+            <Scissors className="hidden size-8 text-[#e8bc5c] sm:block" aria-hidden />
+          </div>
+          <ul className="grid gap-3 lg:grid-cols-2">
+            {services.map((service) => (
+              <li
+                key={service.id}
+                className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5"
+              >
+                <div className="flex items-baseline justify-between gap-3">
+                  <h3 className="text-lg font-semibold text-[#f6f1e7]">{service.name}</h3>
+                  <p className="shrink-0 text-lg font-semibold text-[#e8bc5c]">
+                    {formatPrice(service.price)}
+                  </p>
+                </div>
+                <p className="mt-1 text-sm leading-relaxed text-[#c8c8c8]">
+                  {service.description}
+                  <span className="text-[#9c9c9c]"> · {service.duration} min</span>
+                </p>
+                <Link
+                  href={`/agendamento?service=${service.id}`}
+                  className={`${goldButton} mt-4 w-full sm:w-auto`}
+                  aria-label={`Agendar ${service.name}`}
+                >
+                  <Calendar className="size-4" aria-hidden />
+                  Agendar
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="border-t border-white/10" aria-labelledby="barbeiro-titulo">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+          <h2 id="barbeiro-titulo" className="font-serif text-3xl text-[#f6f1e7] sm:text-4xl">
+            Barbeiro
           </h2>
-          <div className="flex justify-center">
-            <div className="w-full max-w-md">
-              {barbers.map((barber, index) => (
-                <Card key={index} className="bg-slate-900/50 border-blue-900/30 overflow-hidden">
-                  <CardContent className="p-8 sm:p-6">
-                  <div className="flex flex-col items-center text-center">
-                    {/* Avatar */}
-                    <div className="relative mb-5 sm:mb-4">
-                      <Avatar className="h-28 w-28 sm:h-20 sm:w-20 bg-gradient-to-br from-blue-600 to-blue-800">
-                        <AvatarFallback className="text-amber-50 text-4xl sm:text-2xl font-bold bg-transparent">
-                          {barber.avatar}
-                        </AvatarFallback>
-                      </Avatar>
-                      <div className="absolute -bottom-1 -right-1 w-8 h-8 sm:w-6 sm:h-6 bg-green-500 rounded-full border-2 border-black"></div>
-                    </div>
-
-                    {/* Name & Specialty */}
-                    <h3 className="text-2xl sm:text-xl font-bold text-amber-50 mb-3 sm:mb-2">{barber.name}</h3>
-                    <p className="text-blue-400 font-medium mb-3 sm:mb-2 text-lg sm:text-base">{barber.specialty}</p>
-
-                    {/* Rating & Experience */}
-                    <div className="flex items-center gap-5 sm:gap-4 mb-4 sm:mb-3">
-                      <div className="flex items-center gap-2 sm:gap-1">
-                        <Star className="h-6 w-6 sm:h-4 sm:w-4 fill-yellow-400 text-yellow-400" />
-                        <span className="text-amber-50 font-semibold text-lg sm:text-base">{barber.rating}</span>
-                      </div>
-                      <div className="flex items-center gap-2 sm:gap-1">
-                        <Clock className="h-6 w-6 sm:h-4 sm:w-4 text-amber-100/60" />
-                        <span className="text-amber-100/80 text-base sm:text-sm">{barber.experience}</span>
-                      </div>
-                    </div>
-
-                    {/* Instagram */}
-                    <div className="flex items-center gap-2 mb-6 sm:mb-5">
-                      <Instagram className="h-5 w-5 sm:h-4 sm:w-4 text-pink-500" />
-                      <span className="text-amber-100/80 text-base sm:text-sm">{barber.instagram}</span>
-                    </div>
-
-                    {/* Action Button */}
-                    <Link href={barber.calLink} className="w-full">
-                      <Button className="w-full bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-amber-50 font-semibold py-4 sm:py-3 px-4 text-lg sm:text-base transition-all duration-300 transform hover:scale-105 min-h-[56px] sm:min-h-[48px]">
-                        <Calendar className="h-6 w-6 sm:h-5 sm:w-5 mr-2" />
-                        Agendar com {barber.name}
-                      </Button>
-                    </Link>
-                  </div>
-                </CardContent>
-              </Card>
-              ))}
+          <div className="mt-6 max-w-xl rounded-2xl border border-[#e8bc5c]/30 bg-[#e8bc5c]/5 p-5">
+            <div className="flex items-center gap-4">
+              <div
+                className="flex size-16 shrink-0 items-center justify-center rounded-full border border-[#e8bc5c]/50 font-serif text-2xl text-[#e8bc5c]"
+                aria-hidden
+              >
+                M
+              </div>
+              <div>
+                <h3 className="font-serif text-2xl text-[#f6f1e7]">{barber.name}</h3>
+                <p className="text-sm text-[#c8c8c8]">Atendimento na MK Barbearia</p>
+                <a
+                  href={telHref(barber.phone)}
+                  className="mt-1 inline-flex min-h-11 items-center gap-2 text-[#e8bc5c]"
+                >
+                  <Phone className="size-4" aria-hidden />
+                  {barber.phone}
+                </a>
+              </div>
             </div>
+            <Link href="/agendamento" className={`${goldButton} mt-5 w-full`}>
+              <Calendar className="size-5" aria-hidden />
+              Agendar com Marcos
+            </Link>
           </div>
-        </motion.div>
+        </div>
+      </section>
 
-        {/* Social Media Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="mb-16"
-        >
-          <h2 className="text-3xl sm:text-2xl font-bold text-amber-50 text-center mb-10 sm:mb-8 px-2">Nos Siga nas Redes</h2>
-          <div className="flex flex-col sm:flex-row gap-5 sm:gap-4 max-w-2xl mx-auto px-2">
-            <a
-              href="https://www.instagram.com/domluis_barbearia?igsh=dHR4Z2t2ZDBlM3Nn"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1"
-            >
-              <Button className="w-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-amber-50 font-semibold py-4 sm:py-3 px-6 text-lg sm:text-base transition-all duration-300 transform hover:scale-105 min-h-[56px] sm:min-h-[48px]">
-                <Instagram className="h-7 w-7 sm:h-5 sm:w-5 mr-2" />
-                Instagram
-              </Button>
-            </a>
-            <a
-              href="https://facebook.com/domluisbarbearia"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1"
-            >
-              <Button className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-amber-50 font-semibold py-4 sm:py-3 px-6 text-lg sm:text-base transition-all duration-300 transform hover:scale-105 min-h-[56px] sm:min-h-[48px]">
-                <Facebook className="h-7 w-7 sm:h-5 sm:w-5 mr-2" />
-                Facebook
-              </Button>
-            </a>
-            <a
-              href="https://wa.me/5516993963867"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1"
-            >
-              <Button className="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-amber-50 font-semibold py-4 sm:py-3 px-6 text-lg sm:text-base transition-all duration-300 transform hover:scale-105 min-h-[56px] sm:min-h-[48px]">
-                <MessageCircle className="h-7 w-7 sm:h-5 sm:w-5 mr-2" />
-                WhatsApp
-              </Button>
-            </a>
+      <section className="border-t border-white/10" aria-labelledby="local-titulo">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:py-16 lg:grid-cols-2">
+          <div>
+            <h2 id="local-titulo" className="font-serif text-3xl text-[#f6f1e7] sm:text-4xl">
+              Onde estamos
+            </h2>
+            <address className="mt-4 text-base leading-relaxed text-[#d7d7d7] not-italic">
+              {address.line1}
+              <br />
+              {address.line2}
+              <br />
+              {address.line3}
+            </address>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <a href={mapsUrl()} target="_blank" rel="noopener noreferrer" className={goldButton}>
+                <MapPin className="size-5" aria-hidden />
+                Como chegar
+              </a>
+              <a href={telHref(businessInfo.phone)} className={silverButton}>
+                <Phone className="size-5" aria-hidden />
+                {businessInfo.phone}
+              </a>
+            </div>
+
+            <h3 className="mt-8 flex items-center gap-2 text-sm font-semibold tracking-[0.16em] text-[#e8bc5c] uppercase">
+              <Clock className="size-4" aria-hidden />
+              Horários
+            </h3>
+            <ul className="mt-3 max-w-sm space-y-2 text-sm text-[#d7d7d7]">
+              {hours.map((item) => (
+                <li key={item.label} className="flex justify-between gap-4 border-b border-white/10 py-2">
+                  <span>{item.label}</span>
+                  <span className="text-[#f6f1e7]">{item.value}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-        </motion.div>
 
-      </main>
+          <div className="overflow-hidden rounded-2xl border border-white/10">
+            <iframe
+              title="Mapa da MK Barbearia"
+              src={mapsEmbedUrl()}
+              className="h-64 w-full border-0 sm:h-80 lg:h-full lg:min-h-80"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

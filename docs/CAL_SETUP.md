@@ -1,116 +1,47 @@
-# 📅 Integração Cal.com - Dom Luis Barbearia
+# Agenda Cal.com — MK Barbearia
 
-## 🚀 Como Configurar
+O site marca horário com o **Marcos** por um iframe do Cal.com. Não há segundo barbeiro e não há banco de dados.
 
-### 1. Criar Conta no Cal.com
-1. Acesse [cal.com](https://cal.com) e crie sua conta
-2. Escolha um username (ex: `dom-luis-barbearia`)
-3. Configure seu perfil e disponibilidade
+## 1. Conta
 
-### 2. Configurar no Site
-Edite o arquivo `src/lib/cal-config.ts`:
+1. Entre em https://cal.com
+2. Use o username da agenda. O projeto já aponta para `arthur-argeri-gz0ern`.
+3. Se a agenda do Marcos for outra, troque `NEXT_PUBLIC_CAL_USERNAME` no `.env.local` (veja `.env.example`) e faça o build de novo.
 
-```typescript
-export const calConfig = {
-  // Substitua pelo seu username do Cal.com
-  username: "SEU-USERNAME-AQUI", // ⚠️ ALTERE ESTE VALOR
-  
-  // Configurações do embed...
-}
+Também dá para definir a URL inteira em `NEXT_PUBLIC_CAL_URL`, sem barra no final. Exemplo: `https://cal.com/arthur-argeri-gz0ern`.
+
+## 2. Serviços
+
+Crie estes event types no Cal.com, com os mesmos slugs:
+
+| Serviço | Slug | Duração no site | Preço no site |
+| --- | --- | --- | --- |
+| Corte Masculino | `corte-masculino` | 45 min | R$ 35 |
+| Barba | `barba` | 30 min | R$ 30 |
+| Corte + Barba | `corte-barba` | 75 min | R$ 60 |
+| Sobrancelha | `sobrancelha` | 15 min | R$ 15 |
+| Luzes | opcional | 90 min | R$ 80 |
+
+Luzes não tem slug no código. Sem `NEXT_PUBLIC_CAL_SLUG_LUZES`, o botão abre a agenda geral.
+
+Os preços e as durações vêm de `src/data/business.ts` (os mesmos da homepage anterior).
+
+## 3. Como aparece no site
+
+- A homepage e cada serviço levam a `/agendamento?service=...`
+- O iframe usa tema escuro (`theme=dark`)
+- No celular a agenda preenche o restante da tela, sem rolagem dupla da página
+- O link **Abrir agenda em nova aba** fica sempre visível
+- Hoje o iframe abre a agenda geral. A conta `arthur-argeri-gz0ern` ainda não tem os slugs dos serviços (eles respondem 404) e o perfil aparece como "Arthur argerl", com eventos de reunião. Quando os event types existirem, defina `NEXT_PUBLIC_CAL_USE_SERVICE_SLUGS=true` para o link direto de cada serviço.
+
+## 4. Teste
+
+```bash
+npm run dev
 ```
 
-### 3. Criar Event Types (Serviços)
-No painel do Cal.com, crie os seguintes event types:
+Abra http://localhost:3000/agendamento e confira se a agenda do username carrega. Se o username estiver errado, o iframe mostra a página do Cal.com e o link externo continua utilizável.
 
-1. **Corte Masculino** (`/corte-masculino`)
-   - Duração: 45 minutos
-   - Preço: R$ 35
+## Aparência no Cal.com
 
-2. **Barba Completa** (`/barba`)
-   - Duração: 30 minutos
-   - Preço: R$ 30
-
-3. **Corte + Barba** (`/corte-barba`)
-   - Duração: 60 minutos
-   - Preço: R$ 55
-
-4. **Sobrancelha** (`/sobrancelha`)
-   - Duração: 20 minutos
-   - Preço: R$ 20
-
-### 4. Atualizar Links dos Serviços
-No arquivo `src/lib/cal-config.ts`, atualize os links:
-
-```typescript
-services: {
-  corte: "SEU-USERNAME/corte-masculino",
-  barba: "SEU-USERNAME/barba", 
-  corteBarba: "SEU-USERNAME/corte-barba",
-  sobrancelha: "SEU-USERNAME/sobrancelha",
-}
-```
-
-## 🎨 Personalização
-
-### Tema e Cores
-O embed usa tema escuro para combinar com o site. Para personalizar:
-
-```typescript
-embedConfig: {
-  theme: "dark", // ou "light"
-  styles: {
-    branding: {
-      brandColor: "#3b82f6", // Cor principal
-    }
-  }
-}
-```
-
-### Configurações Avançadas
-- **Layout**: `month_view` ou `week_view`
-- **Idioma**: `pt-BR` para português
-- **Localização**: Configure timezone para São Paulo
-
-## 🔧 Funcionalidades
-
-### Agendamento Rápido
-- Links diretos por serviço na homepage
-- URLs como `/agendamento?service=corte`
-- Detecção automática do serviço
-
-### Responsivo
-- Embed adaptável para mobile e desktop
-- Altura mínima de 600px
-- Scroll interno quando necessário
-
-## 📱 Como Usar
-
-### Para Clientes
-1. Acessam a homepage
-2. Clicam em "Agendar" no serviço desejado
-3. São direcionados para o Cal.com específico
-4. Escolhem data/hora e confirmam
-
-### Para Barbeiro
-1. Recebe notificações por email
-2. Confirma agendamentos no painel Cal.com
-3. Pode integrar com Google Calendar
-4. Gerencia disponibilidade facilmente
-
-## 🎯 Próximos Passos
-
-1. **Configurar o username** no arquivo de config
-2. **Criar os event types** no Cal.com
-3. **Testar os agendamentos**
-4. **Configurar notificações por email**
-5. **Integrar com Google Calendar** (opcional)
-
-## 🔗 Links Úteis
-
-- [Cal.com Documentation](https://cal.com/docs)
-- [Embed Options](https://cal.com/docs/integrations/embed)
-- [API Reference](https://cal.com/docs/api-reference)
-
----
-
-**🚨 Importante**: Lembre-se de atualizar o `username` no arquivo `cal-config.ts` com seu username real do Cal.com!
+Em Settings → Appearance, um dourado próximo de `#e8bc5c` combina com o logo. O fuso é America/Sao_Paulo.

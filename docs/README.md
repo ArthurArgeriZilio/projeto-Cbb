@@ -1,6 +1,6 @@
 # 📚 Documentação Técnica
 
-Esta pasta contém a documentação técnica detalhada do projeto Dom Luis Barbearia.
+Esta pasta contém a documentação técnica do site da MK Barbearia.
 
 ## 📋 Índice de Documentação
 
@@ -12,9 +12,9 @@ Esta pasta contém a documentação técnica detalhada do projeto Dom Luis Barbe
 
 #### Cal.com (Sistema de Agendamento)
 O projeto utiliza Cal.com para agendamento online:
-- Integração via links personalizados
-- Barbeiros com perfis individuais
-- Redirecionamento direto do site
+- Um barbeiro só: Marcos
+- Agenda incorporada na página `/agendamento`
+- Username e URL configuráveis por variável de ambiente (veja o README)
 
 #### GitHub Pages (Deploy)
 Configuração para hospedagem estática:
@@ -56,12 +56,16 @@ test: adição de testes
 
 #### Variáveis de Ambiente
 ```env
-# Next.js
-NEXT_PUBLIC_BASE_PATH=/projeto-Cbb
+# Cal.com — um barbeiro (Marcos). Sem banco de dados.
+NEXT_PUBLIC_CAL_USERNAME=arthur-argeri-gz0ern
+NEXT_PUBLIC_SITE_URL=https://arthurargerzilio.github.io/projeto-Cbb
 
-# Cal.com URLs
-NEXT_PUBLIC_CAL_ARTHUR_URL=https://cal.com/arthur-barbearia
-NEXT_PUBLIC_CAL_LUIS_URL=https://cal.com/luis-barbearia
+# Opcional
+# NEXT_PUBLIC_CAL_URL=https://cal.com/arthur-argeri-gz0ern
+# NEXT_PUBLIC_CAL_SLUG_LUZES=luzes
+
+# Neon só se, no futuro, o site passar a guardar dados.
+# DATABASE_URL=postgresql://USER:PASSWORD@HOST/DB?sslmode=require
 ```
 
 ---

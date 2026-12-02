@@ -21,10 +21,10 @@ export default function ConfiguracaoPage() {
           {/* Header */}
           <div className="text-center mb-8">
             <h1 className="text-4xl font-bold text-white mb-4">
-              Configuração do Google Calendar
+              Configuração interna · MK Barbearia
             </h1>
             <p className="text-slate-300 text-lg">
-              Siga os passos abaixo para configurar a integração com o Google Calendar
+              O agendamento do site é o Cal.com, incorporado na página Agendar. O guia abaixo é só para uma integração opcional com o Google Calendar, que não roda no GitHub Pages. O site não usa banco de dados.
             </p>
           </div>
 
