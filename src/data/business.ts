@@ -112,10 +112,7 @@ export const weekdayLabels: Record<(typeof weekdayOrder)[number], string> = {
   sunday: "Domingo",
 };
 
-/**
- * Contato da MK Barbearia. Ainda não há e-mail.
- * Instagram e Facebook continuam nos endereços que já estavam no repositório.
- */
+/** Contato da MK Barbearia. Ainda não há e-mail, Instagram nem Facebook. */
 export const businessInfo = {
   name: "MK Barbearia",
   shortName: "MK Barbearia",
@@ -130,9 +127,6 @@ export const businessInfo = {
   },
   phone: "(16) 99367-0082",
   social: {
-    instagramUrl: "https://www.instagram.com/domluis_barbearia",
-    instagramHandle: "@domluis_barbearia",
-    facebookUrl: "https://facebook.com/domluisbarbearia",
     whatsapp: "5516993670082",
   },
 };

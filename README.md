@@ -73,7 +73,7 @@ Preços, endereço, telefone, horários e redes saem de `src/data/business.ts`.
 
 Telefone e WhatsApp, da barbearia e do Marcos: (16) 99367-0082 (`5516993670082`). A barbearia ainda não tem e-mail.
 
-Instagram e Facebook continuam nos endereços anteriores:
+Instagram e Facebook não aparecem no site. Os perfis antigos ficam só neste histórico:
 
 - Instagram: https://www.instagram.com/domluis_barbearia
 - Facebook: https://facebook.com/domluisbarbearia

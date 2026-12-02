@@ -47,7 +47,6 @@ export function JsonLd() {
       price: service.price,
       priceCurrency: "BRL",
     })),
-    sameAs: [businessInfo.social.instagramUrl, businessInfo.social.facebookUrl],
   };
 
   return (

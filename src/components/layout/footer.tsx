@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Instagram, Facebook, MapPin, Phone } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
 import { businessInfo, hoursSummary, staff } from "@/data/business";
 import { addressLines, mapsUrl, publicAsset, telHref } from "@/lib/site";
 
@@ -28,26 +28,6 @@ export function Footer() {
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#c8c8c8]">
             {businessInfo.description}
           </p>
-          <div className="mt-5 flex gap-3">
-            <a
-              href={businessInfo.social.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram da MK Barbearia"
-              className="flex size-11 items-center justify-center rounded-full border border-white/15 text-[#f6f1e7] hover:border-[#e8bc5c] hover:text-[#e8bc5c]"
-            >
-              <Instagram className="size-5" />
-            </a>
-            <a
-              href={businessInfo.social.facebookUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Facebook da MK Barbearia"
-              className="flex size-11 items-center justify-center rounded-full border border-white/15 text-[#f6f1e7] hover:border-[#e8bc5c] hover:text-[#e8bc5c]"
-            >
-              <Facebook className="size-5" />
-            </a>
-          </div>
         </div>
 
         <div>
